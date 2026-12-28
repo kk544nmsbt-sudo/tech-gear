@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="description" content="Rich's tech gear — Apple kit, RayNeo glasses, TV boxes and network gear.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Tech">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e141b">
+<title>Rich's Tech Gear</title>
+<style>
+:root{--bg:#0e141b;--card:#16202b;--card2:#1c2937;--line:#2b3d50;--ink:#eef4fa;--muted:#9db2c6;--accent:#4cc3ff;--accent2:#9be1ff;--green:#7bd389;--amber:#ffc46b;--radius:16px}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% -10%,#1d3049,var(--bg) 60%) fixed;color:var(--ink);line-height:1.45;overflow-x:hidden}
+.page{max-width:68rem;margin:0 auto;padding:1rem .9rem 2.4rem}
+h1,h2{line-height:1.15;margin:0}
+header.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1b2f47,#101a26);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.1rem;margin-bottom:1rem;border-bottom:5px solid var(--accent)}
+header.hero h1{font-size:clamp(1.8rem,7.5vw,2.7rem);color:var(--accent2)}
+header.hero p{margin:.35rem 0 0;color:var(--muted);max-width:36rem}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.15rem .75rem;font-size:.92rem;font-weight:600}
+.stats li.total{background:var(--accent);color:#04263a;border-color:var(--accent)}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:1rem}
+.panel-head{display:flex;align-items:center;gap:.6rem;margin:0 0 .8rem}
+.panel-head h2{font-size:1.4rem;color:var(--accent2)}
+.count{margin-left:auto;background:var(--accent);color:#04263a;font-weight:700;border-radius:999px;padding:.05rem .65rem;font-size:.9rem;white-space:nowrap}
+.controls{display:grid;grid-template-columns:1fr;gap:.6rem}
+.controls label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.controls input{width:100%;font:inherit;font-size:1rem;padding:.55rem .7rem;border:2px solid var(--line);border-radius:12px;background:#0c141d;color:var(--ink)}
+.controls input:focus{outline:none;border-color:var(--accent)}
+.showing{margin:.7rem 0 0;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:.7rem}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.gear{display:flex;flex-direction:column;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:.8rem .85rem}
+.gear .ty{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.gear .md{font-weight:800;font-size:1.05rem;margin:.15rem 0 .25rem;line-height:1.25}
+.gear .sub{font-size:.88rem;color:var(--muted)}
+.gear .note{font-size:.88rem;margin-top:.45rem}
+.pill{align-self:flex-start;margin-top:auto;padding-top:.55rem}
+.pill span{display:inline-block;border-radius:999px;padding:.08rem .6rem;font-size:.78rem;font-weight:700;border:1px solid var(--line);color:var(--muted)}
+.pill .on{color:#0d2b16;background:var(--green);border-color:var(--green)}
+.pill .soon{color:#3a2703;background:var(--amber);border-color:var(--amber)}
+.swatch{display:inline-block;width:.72em;height:.72em;border-radius:50%;border:1px solid rgba(255,255,255,.45);vertical-align:-.08em;margin-right:.35em}
+.sw-silver{background:linear-gradient(135deg,#f4f6f8,#b9c2cb)}
+.sw-grey{background:linear-gradient(135deg,#6b7280,#3f454d)}
+.sw-white{background:#f7f7f5}
+footer{color:var(--muted);font-size:.9rem;text-align:center;padding:.6rem 0 0}
+footer a{color:var(--accent2)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>Rich's Tech Gear</h1>
+<p>All the kit in one place — Apple gear, RayNeo glasses, TV boxes and network bits. Nintendo and vinyl live on their own pages.</p>
+<ul class="stats">
+<li class="total" id="stat-total"></li>
+<li id="stat-apple"></li>
+<li id="stat-glasses"></li>
+<li id="stat-tv"></li>
+<li id="stat-network"></li>
+</ul>
+</header>
+
+<section class="panel">
+<div class="controls">
+<div>
+<label for="search">Search gear</label>
+<input id="search" type="search" placeholder="Try AirPods, RayNeo, silver…" autocomplete="off">
+</div>
+</div>
+<p class="showing" id="showing"></p>
+</section>
+
+<section class="panel" data-section="apple">
+<div class="panel-head"><h2>Apple</h2><span class="count" data-count></span></div>
+<div class="grid" id="grid-apple"></div>
+</section>
+
+<section class="panel" data-section="glasses">
+<div class="panel-head"><h2>RayNeo Glasses</h2><span class="count" data-count></span></div>
+<div class="grid" id="grid-glasses"></div>
+</section>
+
+<section class="panel" data-section="tv">
+<div class="panel-head"><h2>TV &amp; Video</h2><span class="count" data-count></span></div>
+<div class="grid" id="grid-tv"></div>
+</section>
+
+<section class="panel" data-section="network">
+<div class="panel-head"><h2>Network</h2><span class="count" data-count></span></div>
+<div class="grid" id="grid-network"></div>
+</section>
+
+<footer>
+<p>Also see <a href="https://kk544nmsbt-sudo.github.io/nintendo-games/">Nintendo games</a> and <a href="https://kk544nmsbt-sudo.github.io/vinyl-records/">vinyl records</a>.</p>
+<p id="updated"></p>
+</footer>
+</div>
+
+<script>
+const VERSION = "2026-12-28-1";
+const GEAR = [
+ // Apple
+ {cat:"apple", type:"Phone", model:"iPhone 18 Pro Max", sub:"Silver", sw:"sw-silver", note:"Daily driver. USB-C video out for the RayNeo glasses.", pill:"In use", pillCls:"on"},
+ {cat:"apple", type:"Laptop", model:"MacBook Neo", sub:"512GB · Silver", sw:"sw-silver", note:"Main computer. Plugs straight into the glasses over USB-C.", pill:"In use", pillCls:"on"},
+ {cat:"apple", type:"Tablet", model:"iPad Pro 11-inch (M4)", sub:"Silver · White Magic Keyboard", sw:"sw-silver", note:"Main iPad. Thunderbolt port — best one for the capture card.", pill:"In use", pillCls:"on"},
+ {cat:"apple", type:"Tablet", model:"iPad Pro 11-inch (2018)", sub:"1st generation · Space grey", sw:"sw-grey", note:"Face ID, no home button. Still going strong as the spare iPad.", pill:"Spare", pillCls:""},
+ {cat:"apple", type:"Earbuds", model:"AirPods Pro 3", sub:"", note:"Main earbuds.", pill:"In use", pillCls:"on"},
+ {cat:"apple", type:"Earbuds", model:"AirPods Pro (original)", sub:"1st generation", note:"The originals, kept as backup.", pill:"Backup", pillCls:""},
+ {cat:"apple", type:"Headphones", model:"AirPods Max (original)", sub:"1st generation · Silver", sw:"sw-silver", note:"Over-ear pair for home listening.", pill:"In use", pillCls:"on"},
+ // RayNeo
+ {cat:"glasses", type:"AR glasses", model:"RayNeo GT Max", sub:"Size M", note:"Big pinned virtual screen for films and gaming at home. 59° field of view, 1080p per eye.", pill:"On order", pillCls:"soon"},
+ {cat:"glasses", type:"Glasses accessory", model:"RayNeo JoyDock", sub:"Came with the GT Max bundle", note:"Docks the console and feeds the glasses, charging while playing.", pill:"On order", pillCls:"soon"},
+ {cat:"glasses", type:"Glasses accessory", model:"RayNeo HDMI Adapter", sub:"HDMI in · USB-C out", note:"Connects HDMI boxes — Virgin puck, MAG322 — to the glasses.", pill:"On order", pillCls:"soon"},
+ {cat:"glasses", type:"Glasses accessory", model:"Lens shade", sub:"Clip-on", note:"Blocks room light for a proper cinema picture.", pill:"On its way", pillCls:"soon"},
+ // TV & video
+ {cat:"tv", type:"TV box", model:"Virgin Media Stream puck", sub:"", note:"Sky Sports and Virgin TV. Goes into the glasses via the HDMI adapter.", pill:"In use", pillCls:"on"},
+ {cat:"tv", type:"TV box", model:"MAG322", sub:"", note:"Second TV box, also for the glasses via HDMI.", pill:"In use", pillCls:"on"},
+ {cat:"tv", type:"Video capture", model:"USB-C capture card", sub:"HDMI to USB-C", note:"Puts an HDMI picture on the iPad screen. Works, but the lag puts me off using it.", pill:"Rarely used", pillCls:""},
+ // Network
+ {cat:"network", type:"Travel router", model:"GL.iNet Opal (GL-SFT1200)", sub:"AC1200 dual band", note:"Runs the VPN so connected devices appear in Albania — ad-free YouTube.", pill:"In use", pillCls:"on"},
+ {cat:"network", type:"VPN", model:"Surfshark", sub:"WireGuard on the Opal", note:"Albania (Tirana) as the main tunnel, London kept as backup.", pill:"In use", pillCls:"on"},
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function card(g){
+  const sw = g.sw ? `<span class="swatch ${g.sw}"></span>` : "";
+  const sub = g.sub ? `<div class="sub">${sw}${esc(g.sub)}</div>` : "";
+  const note = g.note ? `<div class="note">${esc(g.note)}</div>` : "";
+  const pill = g.pill ? `<div class="pill"><span class="${g.pillCls||""}">${esc(g.pill)}</span></div>` : "";
+  return `<article class="gear" data-search="${esc((g.type+" "+g.model+" "+g.sub+" "+g.note).toLowerCase())}">
+    <div class="ty">${esc(g.type)}</div>
+    <div class="md">${esc(g.model)}</div>
+    ${sub}${note}${pill}
+  </article>`;
+}
+
+for (const cat of ["apple","glasses","tv","network"]){
+  const items = GEAR.filter(g => g.cat === cat);
+  document.getElementById("grid-"+cat).innerHTML = items.map(card).join("");
+  document.querySelector(`[data-section="${cat}"] [data-count]`).textContent = items.length + (items.length===1 ? " item" : " items");
+}
+document.getElementById("stat-total").textContent = GEAR.length + " items";
+document.getElementById("stat-apple").textContent = GEAR.filter(g=>g.cat==="apple").length + " Apple";
+document.getElementById("stat-glasses").textContent = GEAR.filter(g=>g.cat==="glasses").length + " RayNeo";
+document.getElementById("stat-tv").textContent = GEAR.filter(g=>g.cat==="tv").length + " TV & video";
+document.getElementById("stat-network").textContent = GEAR.filter(g=>g.cat==="network").length + " network";
+document.getElementById("updated").textContent = "Version " + VERSION;
+
+const search = document.getElementById("search");
+const showing = document.getElementById("showing");
+function applySearch(){
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll(".gear").forEach(el => {
+    const hit = !q || el.dataset.search.includes(q);
+    el.classList.toggle("hidden", !hit);
+    if (hit) shown++;
+  });
+  document.querySelectorAll("[data-section]").forEach(sec => {
+    const any = [...sec.querySelectorAll(".gear")].some(el => !el.classList.contains("hidden"));
+    sec.classList.toggle("hidden", !any);
+  });
+  showing.textContent = q ? `Showing ${shown} of ${GEAR.length} items` : "";
+}
+search.addEventListener("input", applySearch);
+</script>
+</body>
+</html>
